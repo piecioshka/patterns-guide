@@ -37,7 +37,6 @@ const ASSETS = [
   ["docsify-dark-mode-toggle/index.css", "docsify-dark-mode-toggle/index.css"],
   ["mermaid/dist/mermaid.min.js", "mermaid/mermaid.min.js"],
   ["docsify/lib/docsify.min.js", "docsify/docsify.min.js"],
-  ["docsify/lib/plugins/search.min.js", "docsify/plugins/search.min.js"],
   ["docsify/lib/plugins/emoji.min.js", "docsify/plugins/emoji.min.js"],
   [
     "docsify/lib/plugins/zoom-image.min.js",

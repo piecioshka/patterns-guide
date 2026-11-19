@@ -71,7 +71,8 @@
         window.mermaid.initialize({ startOnLoad: false, theme: "default" });
     </script>
     <script src="vendor/docsify/docsify.min.js"></script>
-    <script src="vendor/docsify/plugins/search.min.js"></script>
+    <!-- Patched docsify search (fork piecioshka/docsify): plain-text index, no raw HTML in results. -->
+    <script src="scripts/vendor/docsify-search.js"></script>
     <script src="vendor/docsify/plugins/emoji.min.js"></script>
     <script src="vendor/docsify/plugins/zoom-image.min.js"></script>
     <script src="vendor/docsify-copy-code/docsify-copy-code.min.js"></script>
