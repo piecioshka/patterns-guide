@@ -43,3 +43,12 @@ details[open] > summary strong {
   top: 150px;
   left: 420px;
 }
+
+/* docsify-dark-mode-toggle misses these two vue.css rules. */
+html.dark-mode .sidebar {
+  color: var(--dm-text);
+}
+
+html.dark-mode .markdown-section .anchor span {
+  color: var(--dm-text-strong);
+}
