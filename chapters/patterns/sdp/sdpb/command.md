@@ -115,10 +115,12 @@ class MultiplyCommand {
     this.factor = factor;
   }
   execute() {
+    // Remember the state, because dividing back breaks for 0 and fractions
+    this.previous = this.calculator.value;
     this.calculator.value *= this.factor;
   }
   undo() {
-    this.calculator.value /= this.factor;
+    this.calculator.value = this.previous;
   }
 }
 

@@ -34,10 +34,14 @@ console.log("%cFile: solution.js", "color: green");
     add(message) {
       this.quotes.push(message.body);
     }
+    // Returns the cheapest quote (null when nobody answered)
+    // and starts fresh, so the next request does not mix replies
     best() {
-      return this.quotes.reduce((best, quote) => {
-        return quote.price < best.price ? quote : best;
-      });
+      const quotes = this.quotes;
+      this.quotes = [];
+      return quotes.reduce((best, quote) => {
+        return best === null || quote.price < best.price ? quote : best;
+      }, null);
     }
   }
 

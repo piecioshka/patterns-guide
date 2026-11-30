@@ -51,16 +51,22 @@ classDiagram
         <<interface>>
         +scan(doc)
     }
+    class Fax {
+        <<interface>>
+        +fax(doc)
+    }
     class SimplePrinter {
         +print(doc)
     }
     class MultiFunctionDevice {
         +print(doc)
         +scan(doc)
+        +fax(doc)
     }
     Printer <|.. SimplePrinter
     Printer <|.. MultiFunctionDevice
     Scanner <|.. MultiFunctionDevice
+    Fax <|.. MultiFunctionDevice
 ```
 
 ## Example
@@ -115,7 +121,8 @@ for (const machine of machines) {
 ### Solution - małe role, klient zależy tylko od tego, czego używa
 
 ```js
-// Small, focused "interfaces" (roles): Printer has print(), Scanner has scan()
+// Small, focused "interfaces" (roles):
+// Printer has print(), Scanner has scan(), Fax has fax()
 
 class SimplePrinter {
   print(doc) {
@@ -130,6 +137,9 @@ class MultiFunctionDevice {
   scan(doc) {
     console.log(`MultiFunctionDevice#scan ${doc}`);
   }
+  fax(doc) {
+    console.log(`MultiFunctionDevice#fax ${doc}`);
+  }
 }
 
 // Each client depends only on the methods it really uses
@@ -141,11 +151,16 @@ function scanAll(scanners, doc) {
   scanners.forEach((scanner) => scanner.scan(doc));
 }
 
+function faxAll(faxes, doc) {
+  faxes.forEach((fax) => fax.fax(doc));
+}
+
 const printer = new SimplePrinter();
 const device = new MultiFunctionDevice();
 
 printAll([printer, device], "invoice.pdf");
 scanAll([device], "invoice.pdf");
+faxAll([device], "invoice.pdf");
 
 // SimplePrinter has no scan() at all, so nobody can call it by mistake
 ```

@@ -113,7 +113,10 @@ class MessageQueue {
   }
   deliver() {
     while (this.consumer && this.messages.length > 0) {
-      this.consumer(this.messages.shift());
+      // Remove the message only after the consumer handled it (ack),
+      // so an error in the consumer does not lose it
+      this.consumer(this.messages[0]);
+      this.messages.shift();
     }
   }
 }

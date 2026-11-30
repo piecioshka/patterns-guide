@@ -127,7 +127,7 @@ class Cat extends Animal {
     this.lives = lives;
   }
   speak() {
-    return `${super.speak()}... Meow!`;
+    return `${this.name} says: Meow!`;
   }
 }
 

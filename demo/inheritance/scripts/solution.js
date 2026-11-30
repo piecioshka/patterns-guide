@@ -29,7 +29,7 @@ console.log("%cFile: solution.js", "color: green");
       this.lives = lives;
     }
     speak() {
-      return `${super.speak()}... Meow!`;
+      return `${this.name} says: Meow!`;
     }
   }
 

@@ -45,6 +45,11 @@ console.log("%cFile: solution.js", "color: green");
       // Track the reply, then forward it to the original requester
       const id = message.header.correlationId;
       const returnAddress = this.pending.get(id);
+      if (!returnAddress) {
+        // Unknown or already handled reply: nobody is waiting for it
+        console.log("Proxy dropped an orphaned reply:", id);
+        return;
+      }
       this.pending.delete(id);
       console.log("Proxy tracked a reply to request:", id);
       channels[returnAddress].send(message);

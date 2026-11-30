@@ -47,7 +47,7 @@ flowchart TD
 ### Problem - cztery klasy do zsumowania liczb
 
 Specyfikacja, fabryka, akumulator i pipeline. Wszystko działa, ale żeby
-zrozumieć, że kod sumuje liczby parzyste, trzeba przeczytać 40 linii.
+zrozumieć, że kod sumuje liczby parzyste, trzeba przeczytać 50 linii.
 
 ```js
 class EvenNumberSpecification {

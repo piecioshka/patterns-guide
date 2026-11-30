@@ -63,8 +63,7 @@ flowchart LR
 
 ### Problem - każdy zna każdego
 
-Plik `problem.js` w demie jest pusty, więc poniższy kod to ilustracja
-punktu wyjścia: zwierzę musi dostać referencje do wszystkich osób.
+Zwierzę musi dostać referencje do wszystkich osób, które mają je nakarmić.
 
 ```js
 function Person(name) {

@@ -3,7 +3,8 @@
 console.log("%cFile: solution.js", "color: green");
 
 {
-  // Small, focused "interfaces" (roles): Printer has print(), Scanner has scan()
+  // Small, focused "interfaces" (roles):
+  // Printer has print(), Scanner has scan(), Fax has fax()
 
   class SimplePrinter {
     print(doc) {
@@ -18,6 +19,9 @@ console.log("%cFile: solution.js", "color: green");
     scan(doc) {
       console.log(`MultiFunctionDevice#scan ${doc}`);
     }
+    fax(doc) {
+      console.log(`MultiFunctionDevice#fax ${doc}`);
+    }
   }
 
   // Each client depends only on the methods it really uses
@@ -29,11 +33,16 @@ console.log("%cFile: solution.js", "color: green");
     scanners.forEach((scanner) => scanner.scan(doc));
   }
 
+  function faxAll(faxes, doc) {
+    faxes.forEach((fax) => fax.fax(doc));
+  }
+
   const printer = new SimplePrinter();
   const device = new MultiFunctionDevice();
 
   printAll([printer, device], "invoice.pdf");
   scanAll([device], "invoice.pdf");
+  faxAll([device], "invoice.pdf");
 
   // SimplePrinter has no scan() at all, so nobody can call it by mistake
 }

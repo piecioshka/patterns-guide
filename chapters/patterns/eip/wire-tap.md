@@ -108,7 +108,7 @@ const audit = new Queue();
 // Wire Tap: forwards each message untouched and publishes a copy
 incomingOrders.subscribe((message) => {
   orders.send(message);
-  audit.send({ ...message });
+  audit.send(structuredClone(message)); // deep copy, body included
 });
 
 orders.subscribe((message) => {

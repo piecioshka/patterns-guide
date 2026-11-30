@@ -64,8 +64,7 @@ flowchart LR
 
 ### Problem - nadawca zna wszystkich odbiorców
 
-Plik `problem.js` w demie jest pusty, więc poniższy kod to ilustracja
-punktu wyjścia: przycisk sam woła każdego odbiorcę po nazwie.
+Przycisk sam woła każdego odbiorcę po nazwie.
 
 ```js
 const analytics = {
