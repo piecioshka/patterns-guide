@@ -38,8 +38,6 @@ The site is plain [docsify](https://docsify.js.org/): `index.html` loads Markdow
 6. Run both scripts with `node demo/<slug>/scripts/problem.js` and `solution.js` and check the output.
 7. Add the chapter to `_sidebar.md` (alphabetically within its group) and to the table in `README.md`.
 
-If you rename a chapter file, add the old route to `alias` in `index.html`, so old links keep working (see the `momento` and `reveling-module` entries).
-
 ### Diagrams
 
 Diagrams are [Mermaid](https://mermaid.js.org/) blocks rendered in the browser. Quote edge labels that contain parentheses or quotes (`-->|"publish('topic')"|`), otherwise the diagram does not parse. Check the page in both light and dark mode.
