@@ -34,7 +34,7 @@ nadal warto rozumieć, bo spotkasz go w starszym kodzie i w skryptach
   - Prywatnych funkcji nie da się przetestować ani podmienić z zewnątrz.
   - Metody publiczne i prywatne są definiowane w różny sposób, co utrudnia
     czytanie (to poprawia
-    [Revealing Module](chapters/patterns/misc/reveling-module.md)).
+    [Revealing Module](chapters/patterns/misc/revealing-module.md)).
   - Moduł z IIFE istnieje w jednym egzemplarzu; gdy potrzebujesz wielu,
     wybierz [Constructor](chapters/patterns/misc/constructor.md) albo fabrykę.
 

@@ -11,7 +11,7 @@
     - [Interface Segregation Principle](chapters/patterns/solid/interface-segregation-principle.md)
     - [Dependency Inversion Principle](chapters/patterns/solid/dependency-inversion-principle.md)
   - Software Design Patterns
-    - Abstract
+    - Architectural
       - [MVC](chapters/patterns/sdp/sdpa/mvc.md)
       - [MVP](chapters/patterns/sdp/sdpa/mvp.md)
     - Behavioral
@@ -19,7 +19,7 @@
       - [Command](chapters/patterns/sdp/sdpb/command.md)
       - [Iterator](chapters/patterns/sdp/sdpb/iterator.md)
       - [Mediator](chapters/patterns/sdp/sdpb/mediator.md)
-      - [Momento](chapters/patterns/sdp/sdpb/momento.md)
+      - [Memento](chapters/patterns/sdp/sdpb/memento.md)
       - [**Observer**](chapters/patterns/sdp/sdpb/observer.md)
       - [PubSub](chapters/patterns/sdp/sdpb/pubsub.md)
       - [State](chapters/patterns/sdp/sdpb/state.md)
@@ -58,6 +58,7 @@
     - [Wire Tap](chapters/patterns/eip/wire-tap.md)
   - Misc
     - [Composition over Inheritance](chapters/patterns/misc/composition-over-inheritance.md)
+    - [Constructor](chapters/patterns/misc/constructor.md)
     - [Dependency Injection](chapters/patterns/misc/dependency-injection.md)
     - [Don't Repeat Yourself](chapters/patterns/misc/dont-repeat-yourself.md)
     - [Inheritance](chapters/patterns/misc/inheritance.md)
@@ -69,7 +70,8 @@
     - [Null Object](chapters/patterns/misc/null-object.md)
     - [Plugin](chapters/patterns/misc/plugin.md)
     - [Property](chapters/patterns/misc/property.md)
-    - [Two-way Data Biding](chapters/patterns/misc/two-way-data-binding.md)
+    - [Revealing Module](chapters/patterns/misc/revealing-module.md)
+    - [Two-way Data Binding](chapters/patterns/misc/two-way-data-binding.md)
     - [You Aren't Gonna Need It](chapters/patterns/misc/you-arent-gonna-need-it.md)
 
 ---

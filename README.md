@@ -1,45 +1,54 @@
 # patterns-guide
 
 <!-- prettier-ignore-start -->
-
 [![format](https://github.com/piecioshka/patterns-guide/actions/workflows/format.yml/badge.svg)](https://github.com/piecioshka/patterns-guide/actions/workflows/format.yml)
-
 <!-- prettier-ignore-end -->
 
-📘 **Design Patterns Guide**
+📘 **Design patterns in JavaScript, explained on one problem at a time.**
+
+61 patterns and principles, from SOLID and the Gang of Four classics to Enterprise Integration Patterns. Each chapter starts with code that hurts, then shows how the pattern fixes it, and lets you run both versions in the browser.
+
+👉 **Read it online: <https://piecioshka.github.io/patterns-guide/>**
+
+The chapters are written in Polish 🇵🇱. Code, comments and diagrams are in English.
+
+![Strategy chapter with a Mermaid diagram](docs/screenshots/chapter-light.png)
+
+## Features ✨
+
+- 🧩 **61 chapters** _(SOLID, creational, structural, behavioral and architectural patterns, Enterprise Integration Patterns, DRY, KISS, YAGNI and more)_
+- ⚖️ **Problem first, then solution** _(you see what goes wrong before you see the pattern)_
+- ▶️ **Runnable demo for almost every chapter** _(each `demo/<pattern>/` has a `problem.js` and a `solution.js` to compare)_
+- 🗺️ **Mermaid diagrams** _(class diagrams and message flows next to the code)_
+- 📋 **Use cases, pros and cons** _(when to reach for a pattern and when it gets in the way)_
+- 🔀 **Comparisons of look-alike patterns** _(Observer vs Publish-Subscribe, Mediator vs Observer)_
+- 🔎 **Full-text search and dark mode** _(find any pattern by name or keyword, read at night without the glare)_
+- 📚 **People and books** _(Gang of Four, Martin Fowler, Robert C. Martin and the books worth reading)_
+
+![The same chapter in dark mode](docs/screenshots/chapter-dark.png)
+
+## What's inside 📖
+
+| Group                                                                    | Patterns                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [SOLID](https://en.wikipedia.org/wiki/SOLID)                             | [Single Responsibility](chapters/patterns/solid/single-responsibility-principle.md), [Open-Closed](chapters/patterns/solid/open-closed-principle.md), [Liskov Substitution](chapters/patterns/solid/liskov-substitution-principle.md), [Interface Segregation](chapters/patterns/solid/interface-segregation-principle.md), [Dependency Inversion](chapters/patterns/solid/dependency-inversion-principle.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Creational                                                               | [Abstract Factory](chapters/patterns/sdp/sdpc/abstract-factory.md), [Builder](chapters/patterns/sdp/sdpc/builder.md), [Factory Method](chapters/patterns/sdp/sdpc/factory-method.md), [Simple Factory](chapters/patterns/sdp/sdpc/factory.md), [Prototype](chapters/patterns/sdp/sdpc/prototype.md), [Singleton](chapters/patterns/sdp/sdpc/singleton.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Structural                                                               | [Adapter](chapters/patterns/sdp/sdps/adapter.md), [Bridge](chapters/patterns/sdp/sdps/bridge.md), [Composite](chapters/patterns/sdp/sdps/composite.md), [Decorator](chapters/patterns/sdp/sdps/decorator.md), [Facade](chapters/patterns/sdp/sdps/facade.md), [Flyweight](chapters/patterns/sdp/sdps/flyweight.md), [Proxy](chapters/patterns/sdp/sdps/proxy.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Behavioral                                                               | [Chain of Responsibility](chapters/patterns/sdp/sdpb/chain-of-responsibility.md), [Command](chapters/patterns/sdp/sdpb/command.md), [Iterator](chapters/patterns/sdp/sdpb/iterator.md), [Mediator](chapters/patterns/sdp/sdpb/mediator.md), [Memento](chapters/patterns/sdp/sdpb/memento.md), [Observer](chapters/patterns/sdp/sdpb/observer.md), [Publish-Subscribe](chapters/patterns/sdp/sdpb/pubsub.md), [State](chapters/patterns/sdp/sdpb/state.md), [Strategy](chapters/patterns/sdp/sdpb/strategy.md), [Template Method](chapters/patterns/sdp/sdpb/template-method.md), [Visitor](chapters/patterns/sdp/sdpb/visitor.md)                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Architectural                                                            | [MVC](chapters/patterns/sdp/sdpa/mvc.md), [MVP](chapters/patterns/sdp/sdpa/mvp.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| [Enterprise Integration](https://www.enterpriseintegrationpatterns.com/) | [Aggregator](chapters/patterns/eip/aggregator.md), [Content-based Router](chapters/patterns/eip/content-based-router.md), [Control Bus](chapters/patterns/eip/control-bus.md), [Correlation Identifier](chapters/patterns/eip/correlation-identifier.md), [Message Broker](chapters/patterns/eip/message-broker.md), [Message-oriented Middleware](chapters/patterns/eip/message-oriented-middleware.md), [Pipes and Filters](chapters/patterns/eip/pipes-and-filters.md), [Request-Reply](chapters/patterns/eip/request-reply.md), [Return Address](chapters/patterns/eip/return-address.md), [Scatter-Gather](chapters/patterns/eip/scatter-gather.md), [Smart Proxy](chapters/patterns/eip/smart-proxy.md), [Splitter](chapters/patterns/eip/splitter.md), [Test Message](chapters/patterns/eip/test-message.md), [Wire Tap](chapters/patterns/eip/wire-tap.md)                                                                                                                                                                     |
+| Other                                                                    | [Composition over Inheritance](chapters/patterns/misc/composition-over-inheritance.md), [Constructor](chapters/patterns/misc/constructor.md), [Dependency Injection](chapters/patterns/misc/dependency-injection.md), [Don't Repeat Yourself](chapters/patterns/misc/dont-repeat-yourself.md), [Inheritance](chapters/patterns/misc/inheritance.md), [Interpreter](chapters/patterns/misc/interpreter.md), [Inversion of Control](chapters/patterns/misc/inversion-of-control.md), [Keep It Simple Stupid](chapters/patterns/misc/keep-it-simple-stupid.md), [Memoization](chapters/patterns/misc/memoization.md), [Module](chapters/patterns/misc/module.md), [Null Object](chapters/patterns/misc/null-object.md), [Plugin](chapters/patterns/misc/plugin.md), [Property](chapters/patterns/misc/property.md), [Revealing Module](chapters/patterns/misc/revealing-module.md), [Two-way Data Binding](chapters/patterns/misc/two-way-data-binding.md), [You Aren't Gonna Need It](chapters/patterns/misc/you-arent-gonna-need-it.md) |
+
+## Contributing 🤝
+
+Found a bug in an example or want to add a pattern? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > Give a ⭐️ if this project helped you!
 
-## Pattern examples in JavaScript
+## Author 👨‍💻
 
-### Creational
+[Piotr Kowalski](AUTHOR.md), trainer and JavaScript enthusiast.
 
-- [Builder](/chapters/patterns/sdp/sdpc/builder) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/builder/)]
-- [Factory Method](/chapters/patterns/sdp/sdpc/factory-method) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/factory-method/)]
-- [Simple Factory](/chapters/patterns/sdp/sdpc/factory) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/factory/)]
-- [Singleton](/chapters/patterns/sdp/sdpc/singleton) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/singleton/)]
-
-### Structural
-
-- [Adapter](/chapters/patterns/sdp/sdps/adapter) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/adapter/)]
-- [Facade](/chapters/patterns/sdp/sdps/facade) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/facade/)]
-- [Proxy](/chapters/patterns/sdp/sdps/proxy) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/proxy/)]
-
-### Behavioral
-
-- [Mediator](/chapters/patterns/sdp/sdpb/mediator) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/mediator/)]
-- [Observer](/chapters/patterns/sdp/sdpb/observer) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/observer/)]
-- [PubSub](/chapters/patterns/sdp/sdpb/pubsub) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/pubsub/)]
-- [Strategy](/chapters/patterns/sdp/sdpb/strategy) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/strategy/)]
-
-### Architectural
-
-- [MVC](/chapters/patterns/sdp/sdpa/mvc) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/mvc/)]
-
-### Others
-
-- [Null Object](/chapters/patterns/misc/null-object) [[demo](https://github.com/piecioshka/patterns-guide/tree/main/demo/null-object/)]
-
-## License
+## License 📄
 
 [The MIT License](https://piecioshka.mit-license.org) @ 2026

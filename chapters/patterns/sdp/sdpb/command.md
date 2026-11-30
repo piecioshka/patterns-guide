@@ -32,7 +32,7 @@ zna odbiorcy - zna tylko metodę `execute()`.
 - Cons
   - Każda operacja to osobna klasa, więc kodu przybywa.
   - Cofanie bywa trudne, gdy operacja jest nieodwracalna albo ma skutki uboczne
-    (wtedy pomaga [Memento](chapters/patterns/sdp/sdpb/momento.md)).
+    (wtedy pomaga [Memento](chapters/patterns/sdp/sdpb/memento.md)).
 
 ## Diagram
 

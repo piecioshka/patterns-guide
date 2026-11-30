@@ -4,7 +4,7 @@
 
 ## Preview 🎉
 
-- <a href="./demo/reveling-module/">demo/reveling-module</a>
+- <a href="./demo/revealing-module/">demo/revealing-module</a>
 
 ## Description
 

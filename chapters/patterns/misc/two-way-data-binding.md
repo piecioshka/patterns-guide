@@ -1,4 +1,4 @@
-# Two-way Data Biding
+# Two-way Data Binding
 
 > PL: Dwukierunkowe wiązanie danych
 

@@ -1,25 +1,43 @@
-# PATTER_NAME
+# PATTERN_NAME
 
 > PL: TODO
 
 ## Preview 🎉
 
-- TODO
+- <a href="./demo/PATTERN_SLUG/">demo/PATTERN_SLUG</a>
 
 ## Description
 
-- TODO
-- Use Cases (when to use this pattern)
+TODO: what the pattern is and which problem it solves.
+
+- Use Cases (kiedy stosować)
   - TODO
 - Pros
   - TODO
 - Cons
   - TODO
 
-## Talks
+## Diagram
 
-- ...
+```mermaid
+flowchart LR
+    A[TODO] --> B[TODO]
+```
+
+## Example
+
+### Problem - TODO
+
+```js
+// TODO: the same code as demo/PATTERN_SLUG/scripts/problem.js
+```
+
+### Solution - TODO
+
+```js
+// TODO: the same code as demo/PATTERN_SLUG/scripts/solution.js
+```
 
 ## Resources
 
-- ...
+- TODO

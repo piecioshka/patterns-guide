@@ -1,14 +1,14 @@
-# Software Design Patterns / Behavioral / Momento
+# Software Design Patterns / Behavioral / Memento
 
 > PL: Pamiątka
 
 ## Preview 🎉
 
-- <a href="./demo/momento/">demo/momento</a>
+- <a href="./demo/memento/">demo/memento</a>
 
 ## Description
 
-**Pamiątka** (Memento, w tytule rozdziału zapisana jako „Momento”) to wzorzec
+**Pamiątka** (Memento) to wzorzec
 behawioralny, który pozwala zapisać stan obiektu i później go przywrócić, bez
 ujawniania szczegółów jego budowy. Działa jak zapis stanu w grze: robisz
 migawkę, idziesz dalej, a gdy coś pójdzie źle, wracasz do zapisanego punktu.

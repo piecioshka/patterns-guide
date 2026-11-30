@@ -1,9 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
-    <title>patterns-guide</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>patterns-guide - wzorce projektowe w JavaScripcie</title>
+    <meta
+      name="description"
+      content="Przewodnik po wzorcach projektowych w JavaScripcie: SOLID, wzorce GoF, Enterprise Integration Patterns i zasady typu DRY, KISS i YAGNI. Każdy rozdział ma diagram, problem, rozwiązanie i demo do uruchomienia."
+    />
+    <meta name="theme-color" content="#3d98c9" />
+    <link rel="canonical" href="https://piecioshka.github.io/patterns-guide/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="patterns-guide" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta
+      property="og:title"
+      content="patterns-guide - wzorce projektowe w JavaScripcie"
+    />
+    <meta
+      property="og:description"
+      content="61 wzorców i zasad projektowania w JavaScripcie: diagram, problem, rozwiązanie i demo do uruchomienia w przeglądarce."
+    />
+    <meta
+      property="og:url"
+      content="https://piecioshka.github.io/patterns-guide/"
+    />
+    <meta
+      property="og:image"
+      content="https://piecioshka.github.io/patterns-guide/public/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="patterns-guide - wzorce projektowe w JavaScripcie"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://piecioshka.github.io/patterns-guide/public/og-image.png"
+    />
     <link rel="icon" type="image/svg" href="images/pattern.svg" />
     <link rel="stylesheet" href="vendor/docsify/themes/vue.css" />
     <link rel="stylesheet" href="vendor/docsify-dark-mode-toggle/index.css" />
@@ -20,6 +56,11 @@
         logo: "images/pattern.svg",
         alias: {
           "/.*/_sidebar.md": "/_sidebar.md",
+          // Old chapter URLs (typos fixed in file names)
+          "/chapters/patterns/sdp/sdpb/momento":
+            "/chapters/patterns/sdp/sdpb/memento.md",
+          "/chapters/patterns/misc/reveling-module":
+            "/chapters/patterns/misc/revealing-module.md",
         },
         name: "patterns-guide",
         repo: "",
@@ -58,7 +99,7 @@
                 ".mermaid:not([data-processed])",
               );
               if (nodes.length === 0) return;
-              // run() zwraca Promise — łapiemy odrzucenie, by konsola była czysta
+              // run() returns a Promise; catch the rejection to keep the console clean
               Promise.resolve(window.mermaid.run({ nodes })).catch(() => {});
             });
           },
