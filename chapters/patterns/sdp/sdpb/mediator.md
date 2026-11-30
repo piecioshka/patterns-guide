@@ -71,7 +71,7 @@ function Person(name) {
 }
 
 Person.prototype.feed = function () {
-  console.log(this.name + " is feed animal");
+  console.log(this.name + " is feeding the animal");
 };
 
 function Animal(name, people) {
@@ -100,7 +100,7 @@ function Person(name) {
 }
 
 Person.prototype.feed = function () {
-  console.log(this.name + " is feed animal");
+  console.log(this.name + " is feeding the animal");
 };
 
 // ---
@@ -161,8 +161,8 @@ cat.subscribe("feed", cat.thanks);
 dog.subscribe("feed", dog.thanks);
 mike.publish("feed");
 
-// john is feed animal
-// mike is feed animal
+// john is feeding the animal
+// mike is feeding the animal
 // ---
 // animal cat is thankful
 // animal dog is thankful

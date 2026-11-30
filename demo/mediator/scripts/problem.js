@@ -8,7 +8,7 @@ console.log("%cFile: problem.js", "color: red");
   }
 
   Person.prototype.feed = function () {
-    console.log(this.name + " is feed animal");
+    console.log(this.name + " is feeding the animal");
   };
 
   function Animal(name, people) {

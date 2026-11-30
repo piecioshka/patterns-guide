@@ -8,7 +8,7 @@ console.log("%cFile: solution.js", "color: green");
   }
 
   Person.prototype.feed = function () {
-    console.log(this.name + " is feed animal");
+    console.log(this.name + " is feeding the animal");
   };
 
   // ---
@@ -69,8 +69,8 @@ console.log("%cFile: solution.js", "color: green");
   dog.subscribe("feed", dog.thanks);
   mike.publish("feed");
 
-  // john is feed animal
-  // mike is feed animal
+  // john is feeding the animal
+  // mike is feeding the animal
   // ---
   // animal cat is thankful
   // animal dog is thankful
