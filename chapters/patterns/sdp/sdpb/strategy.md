@@ -38,7 +38,7 @@ więc dodanie nowego wariantu nie wymaga dotykania logiki wyboru.
 ```mermaid
 flowchart LR
     Client([Client]) -->|format = 'mp4'| Context[Context / lookup]
-    Context -->|map.get(format)| Registry[(Strategy Map)]
+    Context -->|"map.get(format)"| Registry[(Strategy Map)]
     Registry --> S1["handleMp4()"]
     Registry --> S2["handleMp3()"]
     Registry --> S3["handleJpg()"]
