@@ -85,8 +85,11 @@ html.dark-mode .content {
   background: var(--dm-bg);
 }
 
+/* vue.css sets .sidebar { color: #364149 }, which covers plain (unlinked)
+   group names in the sidebar. */
 html.dark-mode .sidebar {
   border-right: 1px solid var(--dm-border-strong);
+  color: var(--dm-text);
 }
 
 html.dark-mode .sidebar ul li a {
@@ -112,6 +115,13 @@ html.dark-mode .markdown-section h3,
 html.dark-mode .markdown-section h4,
 html.dark-mode .markdown-section h5,
 html.dark-mode .markdown-section h6 {
+  color: var(--dm-text-strong);
+}
+
+/* Docsify wraps heading text in <a class="anchor"><span>, and vue.css gives
+   .anchor span its own dark color, so the heading rule above does not reach
+   the visible text. */
+html.dark-mode .markdown-section .anchor span {
   color: var(--dm-text-strong);
 }
 

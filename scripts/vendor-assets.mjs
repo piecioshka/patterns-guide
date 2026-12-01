@@ -55,6 +55,7 @@ const ASSETS = [
     "docsify-pagination/docsify-pagination.min.js",
   ],
   ["docsify-dark-mode-toggle/index.js", "docsify-dark-mode-toggle/index.js"],
+  ["docsify-dark-mode-toggle/boot.js", "docsify-dark-mode-toggle/boot.js"],
   [
     "docsify-sidebar-scroll-to-active/index.js",
     "docsify-sidebar-scroll-to-active/index.js",

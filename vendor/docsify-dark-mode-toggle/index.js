@@ -9,7 +9,7 @@
  *     darkMode: {
  *       storageKey: "color-scheme",               // localStorage key
  *       messages: {                               // merged with built-in en/pl
- *         pl: { enable: "...", disable: "..." },
+ *         pl: { label: "...", enable: "...", disable: "..." },
  *       },
  *       sunIcon: "<svg ...>...</svg>",            // SVG string (overrides default)
  *       moonIcon: "<svg ...>...</svg>",
@@ -18,7 +18,7 @@
  */
 (function () {
   /**
-   * @typedef {{ enable: string; disable: string }} DarkModeMessages
+   * @typedef {{ label?: string; enable: string; disable: string }} DarkModeMessages
    * @typedef {{
    *   storageKey?: string;
    *   messages?: Record<string, Partial<DarkModeMessages>>;
@@ -31,8 +31,16 @@
     storageKey: "color-scheme",
     /** @type {Record<string, DarkModeMessages>} */
     messages: {
-      en: { enable: "Enable dark mode", disable: "Disable dark mode" },
-      pl: { enable: "Włącz tryb nocny", disable: "Wyłącz tryb nocny" },
+      en: {
+        label: "Dark mode",
+        enable: "Enable dark mode",
+        disable: "Disable dark mode",
+      },
+      pl: {
+        label: "Tryb nocny",
+        enable: "Włącz tryb nocny",
+        disable: "Wyłącz tryb nocny",
+      },
     },
   };
   const DARK_CLASS = "dark-mode";
@@ -40,9 +48,10 @@
   const STORAGE_LIGHT = "light";
   const SVG_NS = "http://www.w3.org/2000/svg";
 
-  const docsifyHost = /** @type {Window & { $docsify?: { darkMode?: DarkModeConfig } }} */ (
-    window
-  );
+  const docsifyHost =
+    /** @type {Window & { $docsify?: { darkMode?: DarkModeConfig } }} */ (
+      window
+    );
   /** @type {DarkModeConfig} */
   const userConfig = docsifyHost.$docsify?.darkMode || {};
   const storageKey = userConfig.storageKey || DEFAULTS.storageKey;
@@ -127,9 +136,16 @@
   function parseIcon(input, fallback) {
     if (input instanceof SVGElement) return input;
     if (typeof input === "string" && input.trim()) {
-      const doc = new DOMParser().parseFromString(input.trim(), "image/svg+xml");
+      const doc = new DOMParser().parseFromString(
+        input.trim(),
+        "image/svg+xml",
+      );
       const root = doc.documentElement;
-      if (root && root.nodeName.toLowerCase() === "svg" && !doc.querySelector("parsererror")) {
+      if (
+        root &&
+        root.nodeName.toLowerCase() === "svg" &&
+        !doc.querySelector("parsererror")
+      ) {
         return /** @type {SVGElement} */ (/** @type {unknown} */ (root));
       }
     }
@@ -160,10 +176,12 @@
    */
   function render(button, isDark) {
     document.documentElement.classList.toggle(DARK_CLASS, isDark);
-    const label = isDark ? i18n.disable : i18n.enable;
+    // A toggle button keeps a constant name; its state is in aria-pressed.
+    // The tooltip still says what a click will do.
     button.replaceChildren(isDark ? sunIcon : moonIcon);
-    button.setAttribute("aria-label", label);
-    button.setAttribute("title", label);
+    button.setAttribute("aria-label", i18n.label || i18n.enable);
+    button.setAttribute("title", isDark ? i18n.disable : i18n.enable);
+    button.setAttribute("aria-pressed", String(isDark));
   }
 
   function createButton() {
@@ -191,6 +209,10 @@
       if (storage.get() === null) render(button, event.matches);
     });
   }
+
+  // Apply the class as early as possible. boot.js in <head> does this before
+  // the first paint; without it, this still beats waiting for DOMContentLoaded.
+  document.documentElement.classList.toggle(DARK_CLASS, resolveInitialDark());
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
