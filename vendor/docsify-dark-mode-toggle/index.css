@@ -42,6 +42,12 @@ html.dark-mode {
   --dm-search-clear-bg: var(--dm-border);
   --dm-search-clear-icon: var(--dm-text);
 
+  /* Docsify 5 themes read their colors from these properties. */
+  --color-bg: var(--dm-bg);
+  --color-text: var(--dm-text);
+  --heading-color: var(--dm-text-strong);
+  --strong-color: var(--dm-text-strong);
+
   background: var(--dm-bg);
   color: var(--dm-text);
 }
@@ -70,6 +76,16 @@ html.dark-mode {
 
 .dark-mode-toggle:hover {
   opacity: 0.7;
+}
+
+/* Docsify 5 styles every button[type], which would turn the icon into a pill. */
+button.dark-mode-toggle[type],
+button.dark-mode-toggle[type]:hover {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--dm-toggle-color);
 }
 
 .dark-mode-toggle svg {
@@ -184,6 +200,10 @@ html.dark-mode .markdown-section tip,
 html.dark-mode .markdown-section .tip {
   background: var(--dm-tip-bg);
   border-color: var(--dm-border);
+}
+
+html.dark-mode .markdown-section .callout[class] {
+  --callout-bg: var(--dm-tip-bg);
 }
 
 html.dark-mode details > summary {
