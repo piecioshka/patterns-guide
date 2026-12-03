@@ -1,0 +1,51 @@
+/* Bridges the docsify 5 theme with docsify-dark-mode-toggle and the v4 layout. */
+:root {
+  --content-max-width: 800px;
+  --heading-color: var(--color-text);
+  --sidebar-width: 300px;
+}
+
+html.dark-mode {
+  --color-bg: var(--dm-bg);
+  --color-text: var(--dm-text);
+  --heading-color: var(--dm-text-strong);
+  --strong-color: var(--dm-text-strong);
+  --mark-bg: #fde047;
+  --mark-color: #1f2328;
+  color-scheme: dark;
+}
+
+/* Callouts keep a light background in the core theme. */
+html.dark-mode .markdown-section .callout[class] {
+  --callout-bg: var(--dm-bg-elevated);
+}
+
+html.dark-mode .search mark {
+  color: var(--mark-color);
+}
+
+.sidebar .app-name-link img {
+  margin-inline: auto;
+}
+
+/* The core theme styles every button[type], which would shrink the icon. */
+button.dark-mode-toggle,
+button.dark-mode-toggle:hover {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline-color: transparent;
+  background: transparent;
+  color: var(--dm-toggle-color);
+}
+
+button.dark-mode-toggle:focus-visible {
+  outline: 2px solid var(--theme-color);
+}
+
+/* The core theme gives code a fixed size, also inside headings. */
+.markdown-section :is(h1, h2, h3, h4, h5, h6) code {
+  padding-block: 0;
+  font-size: inherit;
+}

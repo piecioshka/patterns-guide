@@ -4,4 +4,3 @@ tmp/
 vendor/
 *.pdf
 .nojekyll
-scripts/vendor/

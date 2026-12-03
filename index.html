@@ -41,8 +41,10 @@
       content="https://piecioshka.github.io/patterns-guide/public/og-image.png"
     />
     <link rel="icon" type="image/svg" href="images/pattern.svg" />
-    <link rel="stylesheet" href="vendor/docsify/themes/vue.css" />
+    <link rel="stylesheet" href="vendor/docsify/themes/core.min.css" />
+    <link rel="stylesheet" href="vendor/docsify/themes/vue.min.css" />
     <link rel="stylesheet" href="vendor/docsify-dark-mode-toggle/index.css" />
+    <link rel="stylesheet" href="styles/docsify-theme.css" />
     <script src="vendor/docsify-dark-mode-toggle/boot.js"></script>
     <link rel="stylesheet" href="styles/custom.css" />
   </head>
@@ -63,7 +65,6 @@
         search: {
           placeholder: "Wpisz frazę",
           noData: "Brak wyników",
-          hideOtherSidebarContent: true,
           namespace: "patterns-guide",
         },
         timeUpdater: {
@@ -79,9 +80,9 @@
         },
         markdown: {
           renderer: {
-            code(code, lang) {
+            code({ text, lang }) {
               if (lang === "mermaid") {
-                return `<div class="mermaid">${code}</div>`;
+                return `<div class="mermaid">${text}</div>`;
               }
               return this.origin.code.apply(this, arguments);
             },
@@ -108,8 +109,7 @@
         window.mermaid.initialize({ startOnLoad: false, theme: "default" });
     </script>
     <script src="vendor/docsify/docsify.min.js"></script>
-    <!-- Patched docsify search (fork piecioshka/docsify): plain-text index, no raw HTML in results. -->
-    <script src="scripts/vendor/docsify-search.js"></script>
+    <script src="vendor/docsify/plugins/search.min.js"></script>
     <script src="vendor/docsify/plugins/emoji.min.js"></script>
     <script src="vendor/docsify/plugins/zoom-image.min.js"></script>
     <script src="vendor/docsify-copy-code/docsify-copy-code.min.js"></script>

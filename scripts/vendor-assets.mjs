@@ -24,22 +24,17 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const NODE_MODULES = join(ROOT, "node_modules");
 const VENDOR = join(ROOT, "vendor");
 
-/**
- * UWAGA: bierzemy pliki z docsify/lib/, a nie z docsify/dist/. W paczce
- * docsify@5 katalog lib/ to legacy build 4.13.1 zostawiony dla zgodności,
- * a dist/ to właściwy v5. Trzymamy się lib/, bo dokładnie to serwował
- * dotychczas unpkg - podmiana na dist/ to osobna decyzja (migracja na v5).
- */
-
 /** Pliki do skopiowania: [ścieżka w node_modules, ścieżka w vendor/] */
 const ASSETS = [
-  ["docsify/lib/themes/vue.css", "docsify/themes/vue.css"],
+  ["docsify/dist/themes/core.min.css", "docsify/themes/core.min.css"],
+  ["docsify/dist/themes/addons/vue.min.css", "docsify/themes/vue.min.css"],
+  ["docsify/dist/plugins/search.min.js", "docsify/plugins/search.min.js"],
   ["docsify-dark-mode-toggle/index.css", "docsify-dark-mode-toggle/index.css"],
   ["mermaid/dist/mermaid.min.js", "mermaid/mermaid.min.js"],
-  ["docsify/lib/docsify.min.js", "docsify/docsify.min.js"],
-  ["docsify/lib/plugins/emoji.min.js", "docsify/plugins/emoji.min.js"],
+  ["docsify/dist/docsify.min.js", "docsify/docsify.min.js"],
+  ["docsify/dist/plugins/emoji.min.js", "docsify/plugins/emoji.min.js"],
   [
-    "docsify/lib/plugins/zoom-image.min.js",
+    "docsify/dist/plugins/zoom-image.min.js",
     "docsify/plugins/zoom-image.min.js",
   ],
   [
@@ -78,16 +73,6 @@ async function readVersion(name) {
   return JSON.parse(raw).version;
 }
 
-/** Wersja, którą build docsify raportuje w runtime (lib/ = legacy v4). */
-async function readDocsifyRuntimeVersion() {
-  const code = await readFile(
-    join(NODE_MODULES, "docsify/lib/docsify.min.js"),
-    "utf8",
-  );
-  const match = code.match(/version:"([0-9][^"]*)"/);
-  return match ? match[1] : null;
-}
-
 async function main() {
   // Budujemy obok i podmieniamy dopiero po sukcesie, żeby nieudany przebieg
   // (np. brak node_modules) nie zostawił repo bez działającego vendor/.
@@ -107,7 +92,6 @@ async function main() {
     for (const name of PACKAGES) {
       versions[name] = await readVersion(name);
     }
-    versions["docsify (runtime z lib/)"] = await readDocsifyRuntimeVersion();
     await writeFile(
       join(staging, "VERSIONS.json"),
       JSON.stringify(versions, null, 2) + "\n",
